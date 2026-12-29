@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Studio | Create Your Identity</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eee7ff, #ffe5f0, #e0f4ff);
+    padding: 40px 20px;
+    color: #37304e;
+}
+
+.container { max-width: 1050px; margin: auto; }
+
+header { text-align: center; margin-bottom: 35px; }
+
+.logo {
+    display: inline-block;
+    background: white;
+    color: #8856dc;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #9c7bdb22;
+}
+
+header h1 { font-size: 42px; margin-top: 18px; color: #7046c5; font-weight: 800; }
+header p { color: #817991; margin-top: 8px; }
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.panel {
+    background: rgba(255,255,255,.88);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #66508c18;
+    border: 1px solid white;
+}
+
+.panel h2 { font-size: 21px; margin-bottom: 22px; color: #6944b4; }
+
+label { display: block; font-size: 13px; font-weight: 600; margin: 17px 0 8px; }
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee8f7;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: #fcfaff;
+    transition: .3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #a47ae9;
+    background: white;
+    box-shadow: 0 0 0 4px #a47ae91c;
+}
+
+textarea { resize: vertical; min-height: 115px; }
+
+.counter { text-align: right; color: #9990aa; font-size: 11px; margin-top: 5px; }
+.error { color: #e34c70; font-size: 11px; display: block; margin-top: 5px; min-height: 1em; }
+.invalid { border-color: #e34c70 !important; }
+
+/* Demo buttons */
+.demo-box {
+    margin-bottom: 6px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff4fb, #f1ecff 50%, #e8fbff);
+    border: 1px dashed #d9b8ff;
+}
+.demo-box p { font-size: 12px; font-weight: 600; color: #6944b4; margin-bottom: 10px; }
+.demo-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-btn {
+    width: auto;
+    margin: 0;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #6944b4;
+    background: white;
+    border: 2px solid #e2d4ff;
+    box-shadow: none;
+}
+.demo-btn:hover { border-color: #c46cce; box-shadow: 0 6px 14px #c46cce33; }
+
+button[type="submit"] {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #8556dc, #c46cce, #ee83ae);
+    cursor: pointer;
+    box-shadow: 0 8px 20px #a36bdc40;
+    transition: .3s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: .6; cursor: wait; transform: none; }
+
+.status { text-align: center; font-size: 12px; margin-top: 14px; min-height: 1em; }
+.success { color: #269b6b; }
+.failure { color: #e34c70; }
+
+.preview { display: flex; flex-direction: column; }
+
+.empty {
+    flex: 1;
+    min-height: 340px;
+    border: 2px dashed #e5d9f5;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    color: #a49aaf;
+}
+.empty-icon { font-size: 55px; margin-bottom: 15px; }
+.empty strong { color: #7355a8; font-size: 16px; }
+.empty p { font-size: 12px; margin-top: 8px; max-width: 230px; }
+
+.profile-card {
+    overflow: hidden;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px #70528c20;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #c9b3ff, #ffb8dc);
+    display: block;
+}
+
+.profile-info { text-align: center; padding: 25px; }
+
+.tag {
+    display: inline-block;
+    background: #f0e8ff;
+    color: #8555cf;
+    padding: 6px 15px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    letter-spacing: 1px;
+}
+
+.profile-info h3 {
+    font-size: 25px;
+    margin: 13px 0;
+    color: #6541a9;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    font-size: 13px;
+    color: #817991;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+footer { text-align: center; margin-top: 30px; font-size: 12px; color: #91869f; }
+
+/* Featured profiles gallery */
+.gallery { margin-bottom: 36px; }
+.gallery h2 { font-size: 21px; color: #6944b4; margin-bottom: 16px; text-align: center; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.mini-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 10px 25px #70528c22;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+.mini-card:hover { transform: translateY(-6px); box-shadow: 0 18px 35px #8556dc33; }
+.mini-photo {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #c9b3ff, #ffb8dc);
+}
+.mini-info { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.mini-info strong { font-size: 15px; color: #6541a9; }
+.mini-bio {
+    font-size: 12px;
+    color: #817991;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.mini-hint { font-size: 11px; font-weight: 700; color: #c46cce; margin-top: 4px; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 750px) {
+    .content { grid-template-columns: 1fr; }
+    header h1 { font-size: 29px; }
+    .panel { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <span class="logo">✦ PROFILE STUDIO</span>
+    <h1>Create Your Identity ✨</h1>
+    <p>Design a beautiful profile card that represents you.</p>
+</header>
+
+<section class="gallery">
+    <h2>✨ Featured profiles (click one to try it)</h2>
+    <div class="gallery-grid" id="gallery"></div>
+</section>
+
+<div class="content">
+
+<!-- FORM SECTION -->
+<section class="panel">
+
+    <h2>🎨 Personal Information</h2>
+
+    <div class="demo-box">
+        <p>🎲 Try a demo person (7 to choose from):</p>
+        <div class="demo-buttons">
+            <button type="button" class="demo-btn" data-demo="0">Aisha Khan</button>
+            <button type="button" class="demo-btn" data-demo="1">Liam Carter</button>
+            <button type="button" class="demo-btn" data-demo="2">Mei Tanaka</button>
+            <button type="button" class="demo-btn" data-demo="3">Noah Williams</button>
+            <button type="button" class="demo-btn" data-demo="4">Sofia Rossi</button>
+            <button type="button" class="demo-btn" data-demo="5">Arjun Mehta</button>
+            <button type="button" class="demo-btn" data-demo="6">Grace Okafor</button>
+        </div>
+    </div>
+
+    <form id="profileForm" novalidate>
+
+        <label for="name">👤 Your Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" maxlength="80">
+        <small class="error" id="nameError"></small>
+
+        <label for="bio">💜 About You</label>
+        <textarea id="bio" placeholder="Tell us something interesting about yourself..."></textarea>
+        <div class="counter"><span id="count">0</span>/160 characters</div>
+        <small class="error" id="bioError"></small>
+
+        <label for="imageUrl">📸 Profile Image URL</label>
+        <input type="url" id="imageUrl" placeholder="https://example.com/photo.jpg">
+        <small class="error" id="imageUrlError"></small>
+
+        <button type="submit" id="submitButton">✨ Generate My Profile Card</button>
+
+        <p id="status" class="status" role="status"></p>
+
+    </form>
+
+</section>
+
+<!-- PROFILE PREVIEW -->
+<section class="panel preview">
+
+    <h2>🌸 Your Profile Preview</h2>
+
+    <div class="empty" id="empty">
+        <div class="empty-icon">💌</div>
+        <strong>Your card is waiting!</strong>
+        <p>Fill in your details, or pick a demo person, then click the generate button.</p>
+    </div>
+
+    <div class="profile-card" id="profileCard" hidden>
+        <img src="" alt="Profile picture" class="profile-image" id="cardImage">
+        <div class="profile-info">
+            <span class="tag">✦ MY PROFILE ✦</span>
+            <h3 id="cardName"></h3>
+            <p id="cardBio"></p>
+        </div>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    Made with 💜 | Profile Studio | HTML • CSS • JavaScript • Flask
+</footer>
+
+</div>
+
+<script>
+// The Flask app runs on port 5001. If the page is opened from a file or from
+// another server (such as Live Server), send the request to the Flask app directly.
+const API_BASE = (window.location.protocol === "file:" || window.location.port !== "5001")
+    ? "http://127.0.0.1:5001"
+    : "";
+
+const form = document.getElementById("profileForm");
+const bio = document.getElementById("bio");
+const status = document.getElementById("status");
+
+// Three demo people. Images are public placeholder portraits.
+const DEMOS = [
+    {
+        name: "Aisha Khan",
+        bio: "Product designer who loves minimal layouts, strong coffee and sketching city skylines.",
+        imageUrl: "https://randomuser.me/api/portraits/women/44.jpg"
+    },
+    {
+        name: "Liam Carter",
+        bio: "Trail runner and amateur photographer, always chasing the perfect mountain sunrise.",
+        imageUrl: "https://randomuser.me/api/portraits/men/32.jpg"
+    },
+    {
+        name: "Mei Tanaka",
+        bio: "Software engineer building friendly apps by day and experimenting with matcha bakes at night.",
+        imageUrl: "https://randomuser.me/api/portraits/women/68.jpg"
+    }    ,{
+        name: "Noah Williams",
+        bio: "Data analyst who turns messy spreadsheets into clear stories. Weekend chess player and vinyl record collector.",
+        imageUrl: "https://randomuser.me/api/portraits/men/45.jpg"
+    }    ,{
+        name: "Sofia Rossi",
+        bio: "Pastry chef and food blogger from Milan, sharing simple Italian recipes and kitchen tips for beginners.",
+        imageUrl: "https://randomuser.me/api/portraits/women/12.jpg"
+    }    ,{
+        name: "Arjun Mehta",
+        bio: "Mobile app developer who loves clean code, Sunday cricket matches and teaching kids how to build their first games.",
+        imageUrl: "https://randomuser.me/api/portraits/men/57.jpg"
+    }    ,{
+        name: "Grace Okafor",
+        bio: "Nurse practitioner and community volunteer, passionate about local health education and mentoring students.",
+        imageUrl: "https://randomuser.me/api/portraits/women/25.jpg"
+    }
+];
+
+function updateCount() {
+    document.getElementById("count").textContent = bio.value.length;
+}
+
+bio.addEventListener("input", updateCount);
+
+function clearErrors() {
+    ["name", "bio", "imageUrl"].forEach(field => {
+        document.getElementById(field + "Error").textContent = "";
+        document.getElementById(field).classList.remove("invalid");
+    });
+    status.textContent = "";
+    status.className = "status";
+}
+
+// Fill the form with a demo person, then they can generate the card.
+function fillDemo(index) {
+    const demo = DEMOS[index];
+    document.getElementById("name").value = demo.name;
+    bio.value = demo.bio;
+    document.getElementById("imageUrl").value = demo.imageUrl;
+    updateCount();
+    clearErrors();
+    status.textContent = `Filled in ${demo.name}. Click generate to create the card.`;
+    status.className = "status success";
+    document.getElementById("profileForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll("[data-demo]").forEach(button => {
+    button.addEventListener("click", () => fillDemo(Number(button.dataset.demo)));
+});
+
+// Featured profiles gallery, built from DEMOS so it always matches the buttons.
+const FEATURED = [0, 3, 4, 6];
+const gallery = document.getElementById("gallery");
+
+FEATURED.forEach(index => {
+    const demo = DEMOS[index];
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "mini-card";
+    card.addEventListener("click", () => fillDemo(index));
+
+    const photo = document.createElement("img");
+    photo.className = "mini-photo";
+    photo.alt = "Photo of " + demo.name;
+    photo.referrerPolicy = "no-referrer";
+    photo.onerror = () => {
+        photo.onerror = null;
+        photo.src = cartoonPicture(demo.name);
+    };
+    photo.src = demo.imageUrl;
+
+    const info = document.createElement("span");
+    info.className = "mini-info";
+
+    const name = document.createElement("strong");
+    name.textContent = demo.name;
+
+    const text = document.createElement("span");
+    text.className = "mini-bio";
+    text.textContent = demo.bio;
+
+    const hint = document.createElement("span");
+    hint.className = "mini-hint";
+    hint.textContent = "Use this profile →";
+
+    info.append(name, text, hint);
+    card.append(photo, info);
+    gallery.append(card);
+});
+
+// A cartoon face drawn in the page (no outside images needed). Each name always gets the same face.
+function cartoonPicture(name) {
+    const hash = [...name].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7);
+    const pick = (list, salt) => list[(hash >>> salt) % list.length];
+
+    const skin = pick(["#f6d1b1", "#e8b08a", "#c68863", "#8d5a3b", "#ffdbac"], 0);
+    const hair = pick(["#2b1d14", "#4a2c1a", "#1a1a2e", "#8a5a2b", "#d9a441", "#7b3fa0"], 3);
+    const shirt = pick(["#ff2e88", "#2bb6ff", "#3ddc84", "#ff9f1c", "#8a2be2", "#00d1c1"], 6);
+    const [bgStart, bgEnd] = pick([
+        ["#ffd60a", "#ff9f1c"], ["#00d1c1", "#2bb6ff"], ["#ff2e88", "#8a2be2"], ["#3ddc84", "#00d1c1"]
+    ], 9);
+    const style = hash % 3; // 0 = short hair, 1 = long hair, 2 = bun
+
+    const hairBehind = style === 1
+        ? `<rect x="56" y="70" width="88" height="112" rx="44" fill="${hair}"/>` : "";
+    const hairTop = style === 2
+        ? `<circle cx="100" cy="34" r="22" fill="${hair}"/>`
+          + `<path d="M56 100 Q50 38 100 38 Q150 38 144 100 Q132 68 100 66 Q70 68 56 100Z" fill="${hair}"/>`
+        : `<path d="M56 100 Q50 38 100 38 Q150 38 144 100 Q132 68 100 66 Q70 68 56 100Z" fill="${hair}"/>`;
+
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">'
+        + `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">`
+        + `<stop offset="0" stop-color="${bgStart}"/><stop offset="1" stop-color="${bgEnd}"/></linearGradient></defs>`
+        + '<rect width="200" height="240" fill="url(#bg)"/>'
+        + hairBehind
+        + `<ellipse cx="100" cy="222" rx="74" ry="48" fill="${shirt}"/>`
+        + `<rect x="88" y="148" width="24" height="34" fill="${skin}"/>`
+        + `<ellipse cx="100" cy="112" rx="44" ry="50" fill="${skin}"/>`
+        + hairTop
+        + '<circle cx="84" cy="116" r="6" fill="#2b1d14"/>'
+        + '<circle cx="116" cy="116" r="6" fill="#2b1d14"/>'
+        + '<circle cx="86" cy="114" r="2" fill="#ffffff"/>'
+        + '<circle cx="118" cy="114" r="2" fill="#ffffff"/>'
+        + '<circle cx="76" cy="130" r="7" fill="#ff7aa2" opacity="0.5"/>'
+        + '<circle cx="124" cy="130" r="7" fill="#ff7aa2" opacity="0.5"/>'
+        + '<path d="M87 134 Q100 147 113 134" stroke="#2b1d14" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+        + '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function showCard(profile) {
+    document.getElementById("cardName").textContent = profile.name;
+    document.getElementById("cardBio").textContent = profile.bio;
+
+    const cardImage = document.getElementById("cardImage");
+    cardImage.onerror = () => {
+        cardImage.onerror = null; // avoid a loop if the fallback fails too
+        cardImage.src = cartoonPicture(profile.name);
+        status.textContent = "The photo link couldn't be loaded, so a cartoon picture is shown instead.";
+        status.className = "status failure";
+    };
+    cardImage.alt = "Photo of " + profile.name;
+    cardImage.referrerPolicy = "no-referrer";
+    cardImage.src = profile.imageUrl;
+
+    document.getElementById("profileCard").hidden = false;
+    document.getElementById("empty").hidden = true;
+}
+
+function showFieldErrors(errors, message) {
+    Object.entries(errors).forEach(([field, text]) => {
+        const slot = document.getElementById(field + "Error");
+        const input = document.getElementById(field);
+        if (slot) slot.textContent = text;
+        if (input) input.classList.add("invalid");
+    });
+    status.textContent = message;
+    status.className = "status failure";
+}
+
+// Same rules as app.py. Used only when the Flask server cannot be reached.
+function validateLocally(data) {
+    const errors = {};
+    const name = data.name.trim();
+    const bioText = data.bio.trim();
+    const url = data.imageUrl.trim();
+
+    if (!name) errors.name = "Please enter your name.";
+    else if (name.length > 80) errors.name = "Name must be 80 characters or fewer.";
+
+    if (!bioText) errors.bio = "Please write a short bio.";
+    else if (bioText.length > 160) errors.bio = "Bio must be 160 characters or fewer.";
+
+    if (!url) errors.imageUrl = "Please enter an image URL.";
+    else if (url.length > 2048) errors.imageUrl = "Image URL is too long.";
+    else if (!url.startsWith("https://")) errors.imageUrl = "Image URL must start with https://.";
+
+    return { errors, profile: { name, bio: bioText, imageUrl: url } };
+}
+
+// Used when the Flask server cannot be reached: check the form in the browser and build the card here.
+function useBrowserFallback(data) {
+    const local = validateLocally(data);
+    if (Object.keys(local.errors).length > 0) {
+        showFieldErrors(local.errors, "Please correct the highlighted fields.");
+    } else {
+        showCard(local.profile);
+        status.textContent = "Demo mode: the Flask server can't be reached from here, so the card was built in your browser. "
+            + "Run 'python app.py' and open http://127.0.0.1:5001 to use the server.";
+        status.className = "status success";
+    }
+}
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    clearErrors();
+
+    const data = {
+        name: document.getElementById("name").value,
+        bio: bio.value,
+        imageUrl: document.getElementById("imageUrl").value
+    };
+
+    const button = document.getElementById("submitButton");
+    button.disabled = true;
+    button.textContent = "Creating your card... ✨";
+
+    try {
+        let response = null;
+        try {
+            response = await fetch(API_BASE + "/profile", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+        } catch (networkError) {
+            response = null; // no server answered at this address
+        }
+
+        if (response === null) {
+            useBrowserFallback(data);
+            return;
+        }
+
+        // The Flask app always answers with JSON. A web page here means another server answered.
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+            status.textContent = "This address is answered by a different server, not the Profile Studio Flask app. "
+                + "Stop any other server, run 'python app.py', and open http://127.0.0.1:5001.";
+            status.className = "status failure";
+            return;
+        }
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showFieldErrors(result.errors || {}, result.message || "Please correct your details.");
+            return;
+        }
+
+        // The card is built from the Flask server response.
+        showCard(result.profile);
+        status.textContent = "🎉 Your profile card is ready!";
+        status.className = "status success";
+
+    } catch (error) {
+        console.error("Profile request failed:", error);
+        status.textContent = "Something went wrong in the page: " + error.message + " (see the browser console).";
+        status.className = "status failure";
+    } finally {
+        button.disabled = false;
+        button.textContent = "✨ Generate My Profile Card";
+    }
+});
+</script>
+
+</body>
+</html>
